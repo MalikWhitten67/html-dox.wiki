@@ -1,2 +1,4 @@
-Welcome to the html-dox wiki!
-* [About](https://github.com/MalikWhitten67/html-dox/wiki/Browser-Support)
+Welcome to the html-dox wiki! 
+# Table of contents
+* [<img src="https://cdn.freebiesupply.com/logos/large/2x/firefox-logo-png-transparent.png" width="18"> Browser Support](https://github.com/MalikWhitten67/html-dox/wiki/Browser-Support)
+* [About](https://github.com/MalikWhitten67/html-dox/wiki/Why-Dox%3F)
