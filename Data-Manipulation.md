@@ -203,3 +203,5 @@ app.route()
 Output:
 
 <img alt="map output" src="https://github.com/MalikWhitten67/html-dox/assets/65188863/ff20d61e-f863-4189-9ec0-f98711a61f69" width="500">
+
+<img alt="map output fullview" width="500" src="https://github.com/MalikWhitten67/html-dox/assets/65188863/4abb5290-4bc9-46b8-91dd-89e62554e68b">
