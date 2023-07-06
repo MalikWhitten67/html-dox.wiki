@@ -78,3 +78,5 @@ The output would be:
 By leveraging the power of `json.map()`, you can easily manipulate and render array data in your Dox application.
 
 Next, let's explore the `var:map()` method.
+
+`map()` is a var manipulation method that allows for advanced data setting it allows you to  set multiple elements and derive multiple values from arrays this is useful for large dataset applications and or apps that need faster realtime manipulation!  
