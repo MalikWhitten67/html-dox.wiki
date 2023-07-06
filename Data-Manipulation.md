@@ -59,7 +59,7 @@ Let's explore the `json.map()` method first:
 ```
 
 The above code demonstrates how to use `json.map()` to extract data from the `js` variable and return each item as an `<li>` element with the class "text-sky-500". This mapping and rendering occur at runtime, providing a seamless experience without waiting for the page to load.
-
+ 
 The output would be:
 
 ```html
@@ -71,12 +71,70 @@ The output would be:
 <li class="text-sky-500">Jess</li>
 </div>
 ```
-
-![Output Example](https://github.com/MalikWhitten67/html-dox/assets/65188863/d28e8673-4e7b-4cfe-b09a-95a9a9a15e2d)
-
-
+ `json:map()` also allows you to pass [Array Methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)
+ ex: `json.map(js.first_name.filter(first_name => first_name.length > 20))`
 By leveraging the power of `json.map()`, you can easily manipulate and render array data in your Dox application.
 
-Next, let's explore the `var:map()` method.
+Now, let's explore the `map()` method.
 
-`map()` is a var manipulation method that allows for advanced data setting it allows you to  set multiple elements and derive multiple values from arrays this is useful for large dataset applications and or apps that need faster realtime manipulation!  
+`map()` is a var manipulation method that allows for advanced data setting. It enables you to set multiple elements and derive multiple values from arrays. This is particularly useful for applications that work with large datasets or require faster real-time manipulation.
+
+Here's an example:
+
+```html
+<var name="js">
+[{
+  "id": 1,
+  "first_name": "Mack",
+  "last_name": "Spring",
+  "email": "mspring0@rambler.ru",
+  "gender": "Male",
+  "ip_address": "180.225.220.109"
+}, {
+  "id": 2,
+  "first_name": "Zorah",
+  "last_name": "Scottrell",
+  "email": "zscottrell1@narod.ru",
+  "gender": "Female",
+  "ip_address": "221.65.48.164"
+}, {
+  "id": 3,
+  "first_name": "Elfrieda",
+  "last_name": "Comello",
+  "email": "ecomello2@nbcnews.com",
+  "gender": "Female",
+  "ip_address": "29.106.86.201"
+}, {
+  "id": 4,
+  "first_name": "Valeria",
+  "last_name": "Kiln",
+  "email": "vkiln3@twitter.com",
+  "gender": "Female",
+  "ip_address": "91.105.86.134"
+}, {
+  "id": 5,
+  "first_name": "Jess",
+  "last_name": "Hubbins",
+  "email": "jhubbins4@sina.com.cn",
+  "gender": "Female",
+  "ip_address": "17.125.254.45"
+}]
+</var>
+
+<div map="js">
+  <h1 class="text-2xl">Email list</h1>
+</div>
+
+{{
+  map(js).return() {
+    <div>
+      <input readonly value="{js.email}" class="input input-bordered border-slate-400 rounded mt-2">
+    </div>
+  }
+}}
+```
+
+In the example above, the `map()` method is used to set the returned HTML with the desired contents of the JSON object. The HTML is mapped to the element with the `map` attribute, and the interpolated element's value is changed to the value of the current element. This approach allows for efficient manipulation and rendering of multiple values without the need for multiple manipulations.
+
+By leveraging the power of `map(varName)`, you can easily manage and render array data in your Dox application in real-time.
+The return portion allows for array manipulation such as `filter()` `reverse()` etc [Arrays](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)
