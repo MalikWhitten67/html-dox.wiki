@@ -4,6 +4,13 @@ Dox provides two methods for manipulating arrays: `json.map()` and `map()`. Thes
 
 Let's explore the `json.map()` method first:
 
+|return methods|     
+| -------------|
+| .class() - set elements class    |   
+| .style()  - style elements   |   
+| .id()     - set the id   | 
+| [attribute="value"] - add attributes with values|  
+
 ```html
 <var name="js">
 [{
