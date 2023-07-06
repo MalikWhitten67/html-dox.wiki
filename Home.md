@@ -6,3 +6,4 @@ Welcome to the html-dox wiki!
 * [Custom Components](https://github.com/MalikWhitten67/html-dox/wiki/Custom-Components)
 * [Variables](https://github.com/MalikWhitten67/html-dox/wiki/Variables)
 * [Data Manipulation](https://github.com/MalikWhitten67/html-dox/wiki/Data-Manipulation)
+* [State Management](https://github.com/MalikWhitten67/html-dox/wiki/State-Management)
