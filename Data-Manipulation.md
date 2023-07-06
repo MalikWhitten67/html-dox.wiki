@@ -141,3 +141,65 @@ In the example above, the `map()` method is used to set the returned HTML with t
 
 By leveraging the power of `map(varName)`, you can easily manage and render array data in your Dox application in real-time.
 The return portion allows for array manipulation such as `filter()` `reverse()` etc [Arrays](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)
+
+# Dynamic Variable Manipulation
+
+Dox allows you to change variables I mean what if we did not allow you to your app will only have predefined json that tbf is pretty boring - which is why the method `dox.setVar(variable, json )` was introduced it allowed you to change the data of the variable and edit it similar to react state hooks and real time data management - this also has 0 blocking time to your application and is rendered before execution of the route 
+
+> Example
+
+```js
+const app = new Router()
+app.get('/', (req)=>{
+  console.log('home')
+  
+  dox.querySelector("[map]").html('<span class="loading loading-lg mx-auto flex justify-center h-screen "></span>')
+  fetch('https://newsapi.org/v2/everything?domains=cnn.com&apiKey={no-u-cant-have-it :}')
+  .then((response) => {
+    return response.json();
+  })
+  .then((myJson) => {
+  
+  
+    dox.setVar('js',myJson.articles) // 100 articles
+  }) 
+     
+ 
+})
+app.route()
+```
+
+```html
+  <import src="./components/navbar.html" exports="navbar">
+
+  <var name="js"></var>
+
+
+  <app>
+    <navbar></navbar>
+
+
+    <span map="js"></span>
+
+
+  </app>
+
+  {{map(js).return(){
+  <div class="card">
+    <div class="card-body">
+      <h1>{js.author}</h1>
+      <h2>{js.title}</h2>
+      <img src="{js.urlToImage}" alt="" class="w-32 h-32">
+      <p>{js.description}</p>
+      <a href="{js.url}">Read more</a>
+    </div>
+  </div>
+  }}}
+  <export>
+    app
+  </export>
+```
+
+Output:
+
+<img alt="map output" src="https://github.com/MalikWhitten67/html-dox/assets/65188863/ff20d61e-f863-4189-9ec0-f98711a61f69" width="500">
