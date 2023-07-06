@@ -133,6 +133,9 @@ Here's an example:
   }
 }}
 ```
+> Returns
+
+<img alt="output of .map()" src="https://github.com/MalikWhitten67/html-dox/assets/65188863/39eb00c1-2421-44ef-8e9b-76ed90f26cb6" width="300">
 
 In the example above, the `map()` method is used to set the returned HTML with the desired contents of the JSON object. The HTML is mapped to the element with the `map` attribute, and the interpolated element's value is changed to the value of the current element. This approach allows for efficient manipulation and rendering of multiple values without the need for multiple manipulations.
 
