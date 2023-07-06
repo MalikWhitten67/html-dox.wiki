@@ -21,9 +21,9 @@
 SomeComponent
 </export>
 ```
-# Importing components
+# Importing pages
 
-To import your project files, you need to use the `<meta imports>` tag. This tag should be added to your HTML file and specify the files you want to import. For example:
+To import your base project files, you need to use the `<meta imports>` tag. This tag should be added to your HTML file and specify the files you want to import. For example:
 
 ```html
 <meta imports="./path/to/file">
@@ -46,8 +46,7 @@ In JavaScript, you can define the routes and initialize the router to update the
 ```js
 const app = new Router();
 app.get('/', (req) => {
-  // req: returns asterisks, query, or route params if specified
-  // Code in this block is executed when the specified route is accessed
+ code in here when user visits route will be executed
 });
 app.route() // initialize the router
 ```
