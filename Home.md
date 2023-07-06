@@ -7,3 +7,4 @@ Welcome to the html-dox wiki!
 * [Variables](https://github.com/MalikWhitten67/html-dox/wiki/Variables)
 * [Data Manipulation](https://github.com/MalikWhitten67/html-dox/wiki/Data-Manipulation)
 * [State Management](https://github.com/MalikWhitten67/html-dox/wiki/State-Management)
+* [Type Safety](https://github.com/MalikWhitten67/html-dox/wiki/Types)
