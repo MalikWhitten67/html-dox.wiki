@@ -8,3 +8,4 @@ Welcome to the html-dox wiki!
 * [Data Manipulation](https://github.com/MalikWhitten67/html-dox/wiki/Data-Manipulation)
 * [State Management](https://github.com/MalikWhitten67/html-dox/wiki/State-Management)
 * [Type Safety](https://github.com/MalikWhitten67/html-dox/wiki/Types)
+* [Routing](https://github.com/MalikWhitten67/html-dox/wiki/Routing)
