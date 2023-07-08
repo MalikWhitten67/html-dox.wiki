@@ -7,6 +7,12 @@ To set up the router, you need to define the render route in your main HTML file
   <app></app>
 </render>
 ```
+You can also create  `404` Routes
+```html
+<render route="404" title="woops something went wrong">
+<error></error>
+</render>
+```
 
 In your `router.js` file, you can define the desired behavior for that route:
 
