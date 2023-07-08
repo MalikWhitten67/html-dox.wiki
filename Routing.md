@@ -7,7 +7,7 @@ To set up the router, you need to define the render route in your main HTML file
   <app></app>
 </render>
 ```
-You can also create  `404` Routes
+You can also create  `404` Routes - dox automatically notices it and when the current route is a mismatch it will be rendered.
 ```html
 <render route="404" title="woops something went wrong">
 <error></error>
