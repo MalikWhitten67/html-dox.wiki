@@ -17,7 +17,7 @@
    ```
 3. Cdn **Not Recommended**
    ```html
-   <script src="https://unpkg.com/html-dox@1.2.0git-lts/html-dox-min.js"></script>
+   <script src="https://unpkg.com/html-dox@latest/html-dox-min.js"></script>
    ```
 
 # Creating a component
