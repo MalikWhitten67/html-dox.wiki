@@ -34,8 +34,7 @@ In the above code, we have a route that fetches data from an API and updates the
   <span map="js"></span>
 </app>
 
-{{
-  map(js).return() {
+{{map(js).return(){
     <div class="card">
       <div class="card-body">
         <h1>{js.author}</h1>
@@ -45,8 +44,8 @@ In the above code, we have a route that fetches data from an API and updates the
         <a href="{js.url}">Read more</a>
       </div>
     </div>
-  }
-}}
+  }}}
+
 
 <export>
   app
