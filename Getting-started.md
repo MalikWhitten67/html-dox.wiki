@@ -21,3 +21,6 @@
    ```
 
 ## Choosing a version
+
+[1.2.3+ wiki](https://github.com/MalikWhitten67/html-dox/wiki/1.2.3)
+[Legacy 1.2.3-](https://github.com/MalikWhitten67/html-dox/wiki/legacy-dox)
