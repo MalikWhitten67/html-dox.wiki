@@ -1,5 +1,6 @@
 # Installation
 
+
 1. Using npm:
    ```shell
    npm install html-dox
@@ -19,6 +20,10 @@
    ```html
    <script src="https://unpkg.com/html-dox@latest/html-dox-min.js"></script>
    ```
+
+> ps I suck at making videos :} skim through it
+
+[Video to get started](https://www.youtube.com/watch?v=EelpjG2pvWk)
 
 ## Choosing a version
 
