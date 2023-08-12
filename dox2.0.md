@@ -451,7 +451,7 @@ Here's how to get started with the Markdown Engine:
    # Hello world
    ## This is an h2 element
    **This is strong**
-   *This is italicized
+   *This is italicized*
    </div>
    ```
 
