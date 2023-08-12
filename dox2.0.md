@@ -55,7 +55,7 @@ You can set up configuration for your workflow in Dox by using a tag in your `in
 
 ### * config.Sanitizer
 
-`config.sanitizer` allows you to sanity check your HTML template or utilize `useSanitize` to sanitize specific strings. Customize how Dox sanitizes your page:
+`config.Sanitizer` allows you to sanity check your HTML template or utilize `useSanitize` to sanitize specific strings. Customize how Dox sanitizes your page:
 
 ```json
 "Sanitizer": {
@@ -72,7 +72,7 @@ You can set up configuration for your workflow in Dox by using a tag in your `in
 }
 ```
 
-Avoid setting `sanitizer.active` to true if you are sanitizing pages with inline JS.
+Avoid setting `Sanitizer.active` to true if you are sanitizing pages with inline JS.
 [Sanitizer API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Sanitizer_API)
 
 ### * config.TypeChecking
@@ -101,14 +101,18 @@ Avoid setting `sanitizer.active` to true if you are sanitizing pages with inline
       }
     }
 ```
+### * config.Markdown
 
-### * config.lLogs
+`config.Markdown` allows you to enable the built in markdown parser
+
+### * config.Logs
 
 `config.Logs` Allows you to log the output of dox processors 
 
 ```json
 "logs":true
 ```
+
 
 ## Dox Processor API Overview
 
