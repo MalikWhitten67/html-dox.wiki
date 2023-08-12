@@ -367,10 +367,66 @@ let func = new Function(`
 
 ```
 
-### Markdown Processing Engine
+ ### Emoji Processing Engine
 
-This is built
+Dox introduces an Emoji Processing Engine that enhances your workflow by allowing you to write emojis using custom aliases instead of unicode characters. This feature not only streamlines emoji usage but also provides the capability to parse strings for emojis, resulting in a more versatile and expressive experience.
 
+Here's how you can leverage this engine:
+
+1. **Emoji Alias Usage**: Instead of using unicode emojis, employ custom aliases to represent emojis. Dox's Emoji Processing Engine will automatically convert these aliases into the desired emoji representations. For instance:
+
+   ```html
+   <div>
+      :slant: :sad: :cool:
+   </div>
+   ```
+
+   The engine will replace `:slant:` with an SVG representation, `:sad:` with a sad face emoticon, and `:cool:` with a custom SVG image.
+
+2. **Configuration**: To enable the Emoji Processing Engine, modify your `config.json` file as follows:
+
+   ```json
+   "Emoji": {
+      "active": true,
+      "emojis": {
+         ":slant:": "<svg xmlns=\"http://www.w3.org/2000/svg\" ... />",
+         ":sad:": ":(",
+         ":cool:": "https://www.reshot.com/preview-assets/icons/ZVKND4XHF5/shock-ZVKND4XHF5.svg"
+      }
+   }
+   ```
+
+By setting `active` to `true`, you allow the engine to parse your custom emoji aliases as well as Dox's default emojis. The `emojis` dictionary defines the mappings between aliases and their corresponding representations, whether they are SVGs, emoticons, or images.
+
+3. **Additional Functionality**: The engine also offers the `useEmoji('string with emojis')` function, allowing you to parse strings containing emoji aliases and generating output text with emoji representations.
+
+By incorporating the Emoji Processing Engine, you can add a touch of personality and vibrancy to your Dox-powered content. Feel free to adapt this explanation to your documentation as needed.
+
+background:
+
+```js
+let userEmojis = window.config.Emoji.emojis ? window.config.Emoji.emojis : {};
+   let emojis = {...defaults, ...userEmojis};
+   
+   let doc = parser.parseFromString(html, 'text/html');
+   let c = doc.body;
+   let h = c.innerHTML;
+   for (const emoji in emojis) {
+      if(!emoji.startsWith(':') || !emoji.endsWith(':')){
+         throw new Error('Emoji must be in the format :emoji:')
+
+      }
+      if (Object.hasOwnProperty.call(emojis, emoji)) {
+        let value = emojis[emoji];
+          // set to an img element if a path
+          if(value.startsWith('http') || value.startsWith('www') || value.startsWith('./')){
+            value = `<img src="${value}" width="32px" height="32px" />`
+          }
+         h = h.replaceAll(emoji, value);
+      }
+   }
+   c.innerHTML = h;
+```
 ## Examples
 
  
