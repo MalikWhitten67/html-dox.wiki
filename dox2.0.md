@@ -161,6 +161,9 @@ Consider the following example:
 </div>
 ```
 
+In this example, the dynamic state engine tracks the changes to the `count` variable. When the `increment` function is called, the `setState` function updates the state and triggers a re-render of the template. This leads to real-time updates in the displayed count without requiring manual intervention.
+
+
 background
 
 ```js
@@ -199,7 +202,8 @@ background
      data.html = data.html.replaceAll(new RegExp(`{{${variable}}}`, 'g'), variables[variable]);
    }
 
-   
+
+
  
 
    // once page is completely done listen for changes if changes occur update template
@@ -218,11 +222,146 @@ background
 ```
 
 
-In this example, the dynamic state engine tracks the changes to the `count` variable. When the `increment` function is called, the `setState` function updates the state and triggers a re-render of the template. This leads to real-time updates in the displayed count without requiring manual intervention.
-
  
 
+ ### Type Engine Processor
 
+Dox incorporates a powerful built-in type engine that empowers you to utilize interfaces as type constructors and types within function parameters. This feature introduces a higher level of type safety to your Dox codebase.
+
+Let's delve into an example to illustrate the concept:
+
+```html
+<script>
+    let count = 0; // Valid
+    let count = 'hello world'; // Invalid
+    
+    async function call(name: String, age: Number) {
+       console.log('Hello ' + name, age);
+    }
+</script>
+<script types>
+    interface call {
+        type: Function,
+        isUsed: true,
+        params: ['name', 'age']
+    }
+    
+    interface count {
+        type: Number,
+        isUsed: true
+    }
+</script>
+```
+
+In this example, we've defined a function within the script. The function parameters (`name` and `age`) have associated types specified using TypeScript-like syntax. We then proceed to define the types for both the function and the variable. The `isUsed` attribute informs the engine that we want to perform type checks to ensure that the actual types match the expected types.
+
+Now, let's consider calling the function:
+
+```html
+<button onclick="call('world', 20 + 'yo')"></button> <!-- Valid ✔️ -->
+<button onclick="call(200, 'I am 20 years old')"></button>
+<!-- Type Error 🔴 | name: expected type String, got type Number
+age: expected type Number, got type String -->
+```
+
+In this example, the type engine checks the types of the function parameters during the button's `onclick` event. If there's a type mismatch, it generates a clear error message, enhancing code correctness and helping you catch potential issues at an early stage.
+ 
+
+background:
+
+```js
+// handleTypes
+
+ let doc = parser.parseFromString(data, 'text/html');
+   let scripts = doc.querySelectorAll('script[types]');
+   
+   // Create a map to store type definitions
+   const typeDefinitions = new Map();
+
+   scripts.forEach(function (script) {
+      let s = script.innerHTML;
+      let interfaceRegex = /interface\s+(\w+)\s*{([\s\S]*?)\s*}\s*(?=\n|<|;|$)/g;
+      
+      while ((match = interfaceRegex.exec(s)) !== null) {
+         let interfaceName = match[1];
+         let interfaceBody = match[2];
+
+         // Parse interface body into an object
+         let typeDefinition = {};
+         interfaceBody.split(',').forEach(function (line) {
+            let [key, value] = line.split(':').map(part => part.trim());
+            typeDefinition[key] = value;
+             
+         });
+
+         typeDefinitions.set(interfaceName, typeDefinition);
+      }
+   });
+
+   typeDefinitions.forEach(function (typeDefinition, interfaceName) {
+      const value = window[interfaceName];
+       
+     if(typeDefinition.isUsed === "false"){
+      return
+     }
+      if(typeDefinition.type === 'Function'){
+         window.types[interfaceName] = typeDefinition;
+         return
+      }
+      validateType(value, typeDefinition.type);
+      window.types[interfaceName] = typeDefinition;
+   });
+
+// validate types
+
+ if(window.config.logs === "true"){
+      console.log('🛠️ Type engine Active')
+   }
+   if (expectedType === 'Function'){
+       return;
+   }
+   if (expectedType === 'Array') {
+      if (!Array.isArray(value)) {
+         throw new Error(`Type mismatch. Expected array but got ${typeof value}`);
+      }
+   } else if (expectedType === 'Number') {
+      if (typeof value !== 'number' || isNaN(value)) {
+         throw new Error(`Type mismatch. Expected number but got ${typeof value}`);
+      }
+   } else if (typeof value !== expectedType.toLowerCase()) {
+      throw new Error(`Type mismatch. Expected ${expectedType} but got ${typeof value}`);
+   }
+   if(window.config.logs === "true"){
+      console.log('😴 Type engine Sleeping')
+   }
+
+ // handleFunction
+
+let func = new Function(`
+           return async function ${name}(${args || ''}) {
+               ${body}
+
+               if (window.config.typeEngine.active && window.types['${name}'] && window.types['${name}'].isUsed === 'true'
+                   && window.types['${name}'].params.length > 0
+               ) {
+                   let params = Array.from(arguments);
+                   let paramTypes = ${JSON.stringify(paramTypes)};
+
+                   for (let i = 0; i < params.length; i++) {
+                       let param = params[i];
+                       if (window.types['${name}'].params.includes(Object.keys(paramTypes)[i])) {
+                           let type = paramTypes[Object.keys(paramTypes)[i]];
+
+                           if (type) {
+                               validateType(param, type);
+                           }
+                       }
+                   }
+               }
+           }
+       `)();
+
+```
 ## Examples
 
  
