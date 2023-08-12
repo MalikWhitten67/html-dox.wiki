@@ -44,21 +44,21 @@ You can set up configuration for your workflow in Dox by using a tag in your `in
 ### * hotload
 `hotload` allows you to skip browser caching and fetch the latest version of your config file.
 
-### * config.dox
-`config.dox` allows you to set the root element to which Dox renders:
+### * config.Dox
+`config.Dox` allows you to set the root element to which Dox renders:
 
 ```json
-"dox": {
+"Dox": {
     "root": "#app"
 }
 ```
 
-### * config.sanitizer
+### * config.Sanitizer
 
 `config.sanitizer` allows you to sanity check your HTML template or utilize `useSanitize` to sanitize specific strings. Customize how Dox sanitizes your page:
 
 ```json
-"sanitizer": {
+"Sanitizer": {
     "active": false,
     "useSanitizer": {
         "active": true
@@ -75,24 +75,24 @@ You can set up configuration for your workflow in Dox by using a tag in your `in
 Avoid setting `sanitizer.active` to true if you are sanitizing pages with inline JS.
 [Sanitizer API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Sanitizer_API)
 
-### * config.typeEngine
+### * config.TypeChecking
 
-`config.typeEngine` allows you to active the dox type safety processor in which adds type safety to both variables and functions
+`config.TypeChecking` allows you to active the dox type safety processor in which adds type safety to both variables and functions
 
 > This is still in beta and most features you would want are soon to be implemented!
 
 ```json
-"typeEngine": {
+"TypeChecking": {
     "active": true
 }
 ```
 
-### * config.emojiEngine
+### * config.Emoji
 
 `config.emojiEngine` allows you to process emojis in your application using custom expressions 
 
 ```json
-"emojiEngine":{
+"Emoji":{
       "active": true,
       "emojis":{
         ":slant:":"<svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke-width=\"1.5\" stroke=\"currentColor\" class=\"w-6 h-6\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19.5 4.5l-15 15m0 0h11.25m-11.25 0V8.25\" /></svg>",
@@ -102,9 +102,9 @@ Avoid setting `sanitizer.active` to true if you are sanitizing pages with inline
     }
 ```
 
-### * config.logs
+### * config.lLogs
 
-`config.logs` Allows you to log the output of dox processors 
+`config.Logs` Allows you to log the output of dox processors 
 
 ```json
 "logs":true
@@ -362,6 +362,11 @@ let func = new Function(`
        `)();
 
 ```
+
+### Markdown Processing Engine
+
+This is built
+
 ## Examples
 
  
