@@ -5,12 +5,9 @@
 
 - [Introduction](#introduction)
 - [Getting Started](#getting-started)
-- [Features](#features)
-- [Usage](#usage)
-- [Advanced Topics](#advanced-topics)
-- [FAQ](#faq)
-- [Contributing](#contributing)
-- [Contact](#contact)
+- [Configuration](#configuration)
+- [Dox Api](#dox-api-overview)
+- [Code Examples](#examples)
 
 ## Introduction
 
@@ -44,10 +41,10 @@ You can set up configuration for your workflow in Dox by using a tag in your `in
 
 ### Config API
 
-#### * hotload
+### * hotload
 `hotload` allows you to skip browser caching and fetch the latest version of your config file.
 
-#### * config.dox
+### * config.dox
 `config.dox` allows you to set the root element to which Dox renders:
 
 ```json
