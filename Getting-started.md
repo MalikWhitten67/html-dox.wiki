@@ -27,6 +27,8 @@
 
 ## Choosing a version
 
+[2.0+ wiki](https://github.com/MalikWhitten67/html-dox/wiki/2.0)
+
 [1.2.3+ wiki](https://github.com/MalikWhitten67/html-dox/wiki/1.2.3)
 
 [Legacy 1.2.3-](https://github.com/MalikWhitten67/html-dox/wiki/legacy-dox)
