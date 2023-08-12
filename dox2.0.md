@@ -195,6 +195,12 @@ background
  
      variables[name] = value;
 
+     for (var variable in variables) {
+     data.html = data.html.replaceAll(new RegExp(`{{${variable}}}`, 'g'), variables[variable]);
+   }
+
+   
+ 
 
    // once page is completely done listen for changes if changes occur update template
 
