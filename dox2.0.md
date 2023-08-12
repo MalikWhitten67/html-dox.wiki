@@ -112,6 +112,25 @@ Avoid setting `sanitizer.active` to true if you are sanitizing pages with inline
 
 ## Dox API Overview
 
+### Sanitizer Engine
+
+In Dox, the sanitizer engine utilizes the [Sanitization API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Sanitizer_API) to sanitize the entire template of a page. When enabled, the engine removes any script tags or potentially malicious code, ensuring that a clean and safe string is returned. This feature is valuable for preventing cross-site injection attacks and ensuring that production-ready pages delivered to clients are free from malicious elements or unwanted scripts.
+
+**Example:**
+
+Consider the following template:
+
+```html
+<script execute>
+console.log('hello world')
+</script>
+<h1> Is this a safe page?</h1>
+${1 + 1 > 2 ? '<p>yes</p>' : '<p> no </p>' } <!-- JS expression that runs in the page template function -->
+```
+
+In this example, the template is potentially unsafe due to the presence of JavaScript code. The sanitizer engine detects this and takes appropriate action to make the template safe for rendering.
+
+
 ## Examples
 
  
