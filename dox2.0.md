@@ -29,6 +29,40 @@ Dox 2.0 is a complete rewrite from previous versions of Dox! Expect the followin
     <meta doxconfig path="/dox2.0/config.json" hotload="true">
     ```
     [Learn More](#config-api)
+
+4. Add dom and router.js
+
+```js
+//importedfile.js
+
+ 
+ 
+import Router from "./router/router.js"
+const app = new Router('/')
+app.use('/')
+app.get('/', (req, res) => {
+    res.return()
+    res.render('index')
+})
+app.on('/', (req, res) => {
+    res.return()
+    res.render('index')
+})
+```
+
+```html
+<script execute>
+    import './dom/dom.js'
+
+    $('*').then((card) => {
+        card.queryAll('card').forEach((card) => {
+            card.style.backgroundColor = 'red';
+        })
+    })
+</script>
+```
+ 
+ 
 4. 😄 You're done! Now start templating!
 
 ## Configuration
