@@ -130,6 +130,16 @@ ${1 + 1 > 2 ? '<p>yes</p>' : '<p> no </p>' } <!-- JS expression that runs in the
 
 In this example, the template is potentially unsafe due to the presence of JavaScript code. The sanitizer engine detects this and takes appropriate action to make the template safe for rendering.
 
+background
+
+```js
+ if(window.Sanitizer && window.config  && window.config.sanitizer && window.config.sanitizer.active){
+      console.warn('Sanitizer is active - please disable to enable client execution')
+      let sanitizer = new Sanitizer();
+      let unsanitized_string = await template();
+      doc.body.setHTML(unsanitized_string, { sanitizer });
+   }
+```
 
 ### Dynamic State Engine
 
@@ -151,7 +161,58 @@ Consider the following example:
 </div>
 ```
 
-In this example, the dynamic state engine tracks the changes to the `count` variable. When the `increment` function is called, the `setState` function updates the state and triggers a rerender of the template. This leads to real-time updates in the displayed count without requiring manual intervention.
+background
+
+```js
+   // initialize all variables 
+
+   var variableRegex = /let\s+(\w+)\s*=\s*([\s\S]*?)(?:;|$)/g;
+   var variables = {};
+   var match;
+ 
+   // Collect variables and their values
+   while ((match = variableRegex.exec(data.html)) !== null) {
+     var name = match[1];
+     var value = match[2];
+ 
+     // Evaluate the value if it's not a state
+     if (!window.states[name]) {
+       if (value.startsWith('fetch')) {
+         // Handle fetch asynchronously and set the value
+         value = await new Function(`return ${value}`)();
+       } else {
+         value =  new Function(`return ${value}`)();
+       }
+ 
+
+     
+       window.states[name] = value;
+       window[name] = value;
+       sessionStorage.setItem('states', JSON.stringify(window.states));
+     } else {
+       value = window.states[name]; // Use the stored state value
+     }
+ 
+     variables[name] = value;
+
+
+   // once page is completely done listen for changes if changes occur update template
+
+   var variableRegex = /let\s+(\w+)\s*=\s*([\s\S]*?)(?:;|$)/g;
+    var match;
+
+    while ((match = variableRegex.exec(template.func())) !== null) {
+      var stateName = match[1];
+      effectOnStateChange(stateName, function (newValue) {
+        window.states[stateName] = newValue;
+        sessionStorage.setItem('states', JSON.stringify(window.states));
+        renderTemplate(template.name);
+      });
+    }
+```
+
+
+In this example, the dynamic state engine tracks the changes to the `count` variable. When the `increment` function is called, the `setState` function updates the state and triggers a re-render of the template. This leads to real-time updates in the displayed count without requiring manual intervention.
 
  
 
