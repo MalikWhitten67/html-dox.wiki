@@ -6,7 +6,7 @@
 - [Introduction](#introduction)
 - [Getting Started](#getting-started)
 - [Configuration](#configuration)
-- [Dox Api](#dox-api-overview)
+- [Dox Api](#dox-processor-api-overview)
 - [Code Examples](#examples)
 
 ## Introduction
@@ -110,7 +110,7 @@ Avoid setting `sanitizer.active` to true if you are sanitizing pages with inline
 "logs":true
 ```
 
-## Dox API Overview
+## Dox Processor API Overview
 
 ### Sanitizer Engine
 
@@ -129,6 +129,31 @@ ${1 + 1 > 2 ? '<p>yes</p>' : '<p> no </p>' } <!-- JS expression that runs in the
 ```
 
 In this example, the template is potentially unsafe due to the presence of JavaScript code. The sanitizer engine detects this and takes appropriate action to make the template safe for rendering.
+
+
+### Dynamic State Engine
+
+Dox employs a dynamic state engine to facilitate seamless rerendering when a variable undergoes changes. This mechanism ensures reactivity across your webpage, addressing issues that were prevalent in earlier Dox versions.
+
+Consider the following example:
+
+```html
+<div>
+    <script>
+        let count = 0;
+
+        async function increment() {
+            setState('count', ++count); // Rerendering occurs every time 'increment' is called
+        }
+    </script>
+    <p>{{count}}</p> <!-- Display the state variable -->
+    <button onclick="increment()">Increment</button>
+</div>
+```
+
+In this example, the dynamic state engine tracks the changes to the `count` variable. When the `increment` function is called, the `setState` function updates the state and triggers a rerender of the template. This leads to real-time updates in the displayed count without requiring manual intervention.
+
+ 
 
 
 ## Examples
