@@ -400,7 +400,7 @@ By setting `active` to `true`, you allow the engine to parse your custom emoji a
 
 3. **Additional Functionality**: The engine also offers the `useEmoji('string with emojis')` function, allowing you to parse strings containing emoji aliases and generating output text with emoji representations.
 
-By incorporating the Emoji Processing Engine, you can add a touch of personality and vibrancy to your Dox-powered content. Feel free to adapt this explanation to your documentation as needed.
+ 
 
 background:
 
@@ -427,6 +427,39 @@ let userEmojis = window.config.Emoji.emojis ? window.config.Emoji.emojis : {};
    }
    c.innerHTML = h;
 ```
+
+### Markdown Engine
+
+Dox introduces a Markdown Processing Engine that revolutionizes your workflow by enabling you to compose markup using Markdown syntax. This enhancement proves particularly useful for creating blog sites and other content-rich platforms more efficiently.
+
+Here's how to get started with the Markdown Engine:
+
+1. **Configuration**: To enable the Markdown Processing Engine, update your `config.json` file as follows:
+
+   ```json
+   "Markdown": {
+      "active": true
+   }
+   ```
+
+   By setting `active` to `true`, you initiate the engine, allowing it to parse any Markdown content within your pages and imported components.
+
+2. **Writing Markdown**: With the engine enabled, you can directly write Markdown within your Dox-powered pages or components. The engine will automatically render and convert Markdown syntax into corresponding HTML elements. For instance:
+
+   ```markdown
+   <div>
+   # Hello world
+   ## This is an h2 element
+   **This is strong**
+   *This is italicized
+   </div>
+   ```
+
+   The engine will process the Markdown content and transform it into HTML elements, providing you with a concise and intuitive way to structure your content.
+
+3. **Completion**: Once you've written your Markdown content, you're all set! The engine takes care of the conversion process, letting you focus on creating compelling and informative content.
+
+ 
 ## Examples
 
  
